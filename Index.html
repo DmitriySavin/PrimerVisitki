@@ -89,35 +89,44 @@ background-position: center; */
         opacity: 0.7;
       }
       .section-title {
-  display: flex;
-  align-items: center; /* Центрируем по вертикали */
-  text-align: center;
-  gap: 20px; /* Расстояние между текстом и линиями */
-}
+        display: flex;
+        align-items: center; /* Центрируем по вертикали */
+        text-align: center;
+        gap: 20px; /* Расстояние между текстом и линиями */
+      }
 
-.line {
-  flex-grow: 1; /* Линия занимает всё свободное место */
-  height: 2px;
-  background: linear-gradient(to right, transparent, #d4af37, transparent); /* Градиент для красоты */
-  position: relative;
-}
+      .line {
+        flex-grow: 1; /* Линия занимает всё свободное место */
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #d4af37,
+          transparent
+        ); /* Градиент для красоты */
+        position: relative;
+      }
 
-/* Добавляем ромбик через псевдоэлемент */
-.line::after {
-  content: '';
-  position: absolute;
-  top: -4px;
-  width: 10px;
-  height: 10px;
-  background-color: #d4af37;
-  transform: rotate(45deg);
-}
+      /* Добавляем ромбик через псевдоэлемент */
+      .line::after {
+        content: "";
+        position: absolute;
+        top: -4px;
+        width: 10px;
+        height: 10px;
+        background-color: #d4af37;
+        transform: rotate(45deg);
+      }
 
-/* Ромб слева — у правой границы линии, справа — у левой */
-.section-title span:first-child::after { right: 0; }
-.section-title span:last-child::after { left: 0; }
+      /* Ромб слева — у правой границы линии, справа — у левой */
+      .section-title span:first-child::after {
+        right: 0;
+      }
+      .section-title span:last-child::after {
+        left: 0;
+      }
 
-/* h2 {
+      /* h2 {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   grid-template-rows: 16px;
@@ -131,38 +140,36 @@ h2::before, h2::after {
   border-bottom: 2px solid #d4af37;
 } */
 
+      /* \\\\\ */
+      .title {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        gap: 15px;
+      }
 
+      .title::before,
+      .title::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #d4af37,
+          transparent
+        );
+      }
 
+      .title span::before {
+        content: "✦";
+        margin-right: 10px;
+      }
 
- /* \\\\\ */
-.title {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  gap: 15px;
-}
-
-.title::before,
-.title::after {
-  content: "";
-  flex: 1;
-  height: 2px;
-  background: linear-gradient(to right, transparent, #d4af37, transparent);
-}
-
-.title span::before {
-  content: "✦";
-  margin-right: 10px;
-}
-
-.title span::after {
-  content: "✦";
-  margin-left: 10px;
-}
-
-
-
-
+      .title span::after {
+        content: "✦";
+        margin-left: 10px;
+      }
     </style>
   </head>
 
@@ -174,22 +181,23 @@ h2::before, h2::after {
     </div>
 
     <div class="container">
+      <div class="section-title">
+        <span class="line"></span>
+        <h2>Nasze Menu</h2>
+        <span class="line"></span>
+      </div>
 
-<div class="section-title">
-  <span class="line"></span>
-  <h2>Nasze Menu</h2>
-  <span class="line"></span>
-</div>
-
-
-<h2 class="title">
-  <span>Nasze Menu</span>
-</h2>
+      <h2 class="title">
+        <span>Nasze Menu</span>
+      </h2>
       <div class="section">
         <h2>Про нас</h2>
         <p>
-        Ми створили простір, де можна приємно провести час,
-        насолодитися атмосферою та відпочити від повсякденних турбот. У нас ви знайдете смачну кухню, затишну атмосферу та дружній персонал, який завжди готовий допомогти вам. Ми прагнемо зробити кожен візит до нас незабутнім і приємним для вас.
+          Ми створили простір, де можна приємно провести час, насолодитися
+          атмосферою та відпочити від повсякденних турбот. У нас ви знайдете
+          смачну кухню, затишну атмосферу та дружній персонал, який завжди
+          готовий допомогти вам. Ми прагнемо зробити кожен візит до нас
+          незабутнім і приємним для вас.
         </p>
       </div>
 
@@ -213,13 +221,21 @@ h2::before, h2::after {
         <h2>Як нас знайти</h2>
 
         <div class="map">
-        <iframe
+          <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d138656.2625315261!2d23.88035236145743!3d49.77812686095661!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473ae3005ddc476d%3A0x1d03fcb17a5fb9a9!2z0JrQsNGE0LUt0L_RltGG0LXRgNGW0Y8gwqvQoNC-0LTQuNC90LDCuw!5e0!3m2!1sru!2sua!4v1775473466838!5m2!1sru!2sua"
-            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
+            width="600"
+            height="450"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
         </div>
 
-        <p>📍 Кафе-піцерія «Родина», Шашкевича, 43, Ставчани, Львівська область, 81118</p>
+        <p>
+          📍 Кафе-піцерія «Родина», Шашкевича, 43, Ставчани, Львівська область,
+          81118
+        </p>
         <p>📞 +38 068 5973294</p>
       </div>
 
